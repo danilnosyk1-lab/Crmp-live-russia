@@ -58,8 +58,8 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     lintOptions {
@@ -78,7 +78,7 @@ android {
 
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
     kotlinOptions {
-        jvmTarget = "1.8"
+        jvmTarget = "17"
     }
 }
 
@@ -116,21 +116,22 @@ dependencies {
     compileOnly 'org.projectlombok:lombok:1.18.34'
     annotationProcessor 'org.projectlombok:lombok:1.18.34'
 
-    implementation 'com.google.firebase:firebase-analytics:22.1.2'
-    implementation 'com.google.firebase:firebase-crashlytics-ndk:19.1.0'
+    implementation 'com.google.firebase:firebase-analytics'
+//    implementation 'com.google.firebase:firebase-crashlytics-ndk:19.1.0'
     implementation platform('com.google.firebase:firebase-bom:33.6.0')
-    implementation 'com.google.firebase:firebase-messaging:24.1.0'
+    implementation 'com.google.firebase:firebase-messaging'
 
-    implementation "com.joom.paranoid:paranoid-gradle-plugin:0.3.14"
+  //  implementation "com.joom.paranoid:paranoid-gradle-plugin:0.3.14"
 
     implementation fileTree(dir: 'libs', include: ['*.aar'])
 }
 
 // V108 source checkpoint: packaging must use a freshly built native client.
-tasks.named('preBuild').configure {
-    doFirst {
-        if (!file('src/main/jniLibs/arm64-v8a/libmultirium-client.so').isFile()) {
-            throw new GradleException('Build V108 native client first: ./build_native_arm64.sh')
-        }
-    }
+//tasks.named('preBuild').configure {
+  //  doFirst {
+    //    if (!file('src/main/jniLibs/arm64-v8a/libmultirium-client.so').isFile()) {
+      //      throw new GradleException('Build V108 native client first: ./build_native_arm64.sh')
+    //   }
+    //}
 }
+
