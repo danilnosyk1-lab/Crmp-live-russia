@@ -126,6 +126,7 @@ dependencies {
 
     implementation fileTree(dir: 'libs', include: ['*.aar'])
 }
+}
 
 // V108 source checkpoint: packaging must use a freshly built native client.
 //tasks.named('preBuild').configure {
